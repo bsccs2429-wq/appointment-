@@ -1,0 +1,98 @@
+\chapter{SYSTEM ANALYSIS }
+
+ \section{Module Description}
+ The Doctor Appointment System is divided into multiple functional modules, each playing a key role in ensuring a smooth experience for patients, medical professionals, and administration. The main modules include:
+ \begin{itemize}
+    \item \textbf{Patient Module:} This module handles patient registration and authentication. Patients can browse available doctors categorized by department. They can select appointment slots from a doctor's schedule and confirm bookings. It also provides a dashboard for patients to view their upcoming and past appointments.
+    \item \textbf{Doctor Module:} Doctors have a specialized dashboard where they manage their daily, weekly, or monthly schedules. They can set available time slots, view booked appointments, and update the status of an appointment (e.g., Completed, Cancelled).
+    \item \textbf{Admin Module:} The system's administration module provides centralized control over all resources. Admins can manage hospital departments, register new doctors into the system, and oversee their details. Additionally, the admin can view all registered patients and the entirety of all appointment records.
+    \item \textbf{Scheduling & Booking Module:} A core algorithm that interfaces between patients and doctors. It ensures that patients can only book slots that are actively marked as available by the doctor, preventing double-booking and schedule conflicts.
+\end{itemize}
+
+\section{Business Rules}
+Business rules define the operational parameters of the system:
+\begin{itemize}
+    \item \textbf{Registration:} Users must register with valid email addresses. Role assignments (Patient, Doctor, Admin) determine access control.
+    \item \textbf{Scheduling constraint:} A patient cannot book an appointment for a time slot that has already been booked or is not within the doctor's published schedule.
+    \item \textbf{Status Updates:} Only the assigned doctor or an administrator can update the status of an appointment.
+    \item \textbf{Department integrity:} Every doctor must be assigned to an existing department. A department cannot be deleted if there are doctors currently assigned to it.
+\end{itemize}
+
+\newpage
+\section{Analysis of Architecture}
+{\large \textbf{Laravel PHP Framework}}\\\\
+Laravel is a robust PHP framework utilizing the MVC (Model-View-Controller) architectural pattern. It provides the foundation for our system's rapid development, security, and scalability.
+\begin{enumerate}
+    \item \textbf{Model-View-Controller (MVC):}
+    \begin{itemize}
+        \item \textbf{Models:} Handle interactions with the database (e.g., Doctor, Patient, Appointment, Schedule models).
+        \item \textbf{Views:} Render the user interface using Blade templates, ensuring a seamless experience.
+        \item \textbf{Controllers:} Manage the application logic, bridging the gap between views and models (e.g., AdminController, BookingController).
+    \end{itemize}
+    \item \textbf{Routing and Middleware:}
+    \begin{itemize}
+        \item Distinct routes map to specific actions. Middleware ensures that only authenticated users with the correct roles (Admin, Doctor, Patient) can access their respective routes.
+    \end{itemize}
+    \item \textbf{Eloquent ORM:}
+    \begin{itemize}
+        \item Laravel’s Eloquent ORM enables expressive database queries, facilitating relationships such as a Doctor having many Appointments.
+    \end{itemize}
+\end{enumerate}
+
+ \section{Feasibility Analysis}
+
+ \subsection{Technical Feasibility}
+The system is implemented using industry-standard web technologies: PHP/Laravel for the backend, MySQL for database management, and HTML/CSS/JavaScript (with Blade templating) for the frontend. These technologies are widely supported and provide comprehensive tools for ensuring application security, such as built-in protection against SQL injection and CSRF attacks.
+
+ \subsection{Economical Feasibility}
+The economic feasibility is highly favorable as the core stack relies heavily on open-source technologies (PHP, Laravel, MySQL). There are no expensive licensing fees for the development tools, significantly lowering the initial investment while providing a robust platform capable of handling substantial traffic.
+
+ \subsection{Operational Feasibility}
+The intuitive UI ensures that hospital staff (doctors, admins) and patients can easily manage and book appointments with minimal training. The centralized system effectively removes the need for physical ledgers and phone-based booking, greatly streamlining operations.
+
+ \section{System Environment}
+
+ \subsection{Software Environment}
+ \textbf{Backend Framework:} Laravel (PHP)\\
+ \textbf{Database:} MySQL / MariaDB\\
+ \textbf{Frontend:} Blade Templates, Bootstrap/CSS3, JavaScript\\
+ \textbf{Local Development Server:} PHP Artisan Serve / XAMPP\\
+
+ \subsection{Hardware Environment}
+ \textbf{Processor (CPU):} Minimum dual-core\\
+ \textbf{Memory (RAM):} 4 GB\\
+ \textbf{Storage:} 10 GB SSD\\
+
+ \newpage
+ \section{Actors and roles}
+ The system involves three primary actors: \\\\
+\noindent
+\textbf{Actors name:} Administrator \\
+ \textbf{Role:}
+ \begin{itemize}
+    \item Manages standard operations (add/edit/delete Departments and Doctors).
+    \item Oversees the entire active patient list and global appointments.
+\end{itemize}
+
+\noindent
+\textbf{Actors Name:} Doctor \\
+\textbf{Role:}
+\begin{itemize}
+    \item Manage personal schedule and available time slots.
+    \item View assigned appointments and update their status (e.g., Completed).
+\end{itemize}
+
+\noindent
+\textbf{Actors Name:} Patient \\
+\textbf{Role:}
+\begin{itemize}
+    \item Search and view doctors and available slots.
+    \item Book, view, and track personal medical appointments.
+\end{itemize}
+
+\section{Project Pipeline}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{pipeline.png}
+    \caption{Project Development Pipeline}
+\end{figure}

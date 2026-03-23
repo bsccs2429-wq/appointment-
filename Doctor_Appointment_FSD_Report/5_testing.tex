@@ -1,0 +1,85 @@
+\chapter{TESTING}
+Testing the web application is a crucial phase before deployment to ensure all user roles function as expected without exposing sensitive data. We utilize a combination of manual testing and automated unit testing tools available within Laravel (PHPUnit). The testing process is divided into Unit Testing, Integration Testing, System Testing, and User Acceptance Testing (UAT).
+
+\section{Unit Testing}
+Unit tests verify individual components without external dependencies. This ensures that the fundamental logical units of the codebase operate perfectly in isolation.
+\begin{longtable}{|p{1.5cm}|p{2.5cm}|p{4cm}|p{4cm}|c|}
+    \hline
+    \textbf{Test ID} & \textbf{Component} & \textbf{Description} & \textbf{Expected Result} & \textbf{Status} \\
+    \hline
+    UT01 & Database Models & Check if a new Doctor model saves successfully & Eloquent model returns valid ID & Pass \\
+    \hline
+    UT02 & Route Protection & Access admin route as standard patient & Redirected to unauthorized or home & Pass \\
+    \hline
+    UT03 & Form Validation & Submit booking form with empty date & Validation error occurs & Pass \\
+    \hline
+    UT04 & Authentication & User login with incorrect password & Session rejected, error flashed & Pass \\
+    \hline
+    UT05 & Schedule Logic & Doctor creates overlapping schedule slot & Validation blocks overlapping times & Pass \\
+    \hline
+\end{longtable}
+
+\section{Integration Testing}
+Integration testing verifies that the interaction between controllers, models, and views is correct, ensuring different parts of the application communicate flawlessly.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|p{3cm}|p{3cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test ID} & \textbf{Component} & \textbf{Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        IT01 & Booking Flow & Patient initiates booking, system deducts availability & Appointment record created and slot locked & Pass \\
+        \hline
+        IT02 & Doctor Roles & Doctor updates status of patient appointment & Status is successfully reflected in DB & Pass \\
+        \hline
+        IT03 & Admin Actions & Admin adds a new department and assigns a doctor & Doctor appears under the new department in UI & Pass \\
+        \hline
+        IT04 & Email Notification & System triggers email when appointment is confirmed & Email is dispatched to Mailtrap/SMTP server & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Integration Test Cases}
+\end{table}
+
+\section{System Testing}
+System testing evaluates the complete integrated web application to evaluate its compliance with specified requirements, especially across various browsers and environments.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|p{4cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test ID} & \textbf{Component} & \textbf{Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        ST01 & Full UI Testing & Verify responsive nature of Bootstrap templates & Layout adapts seamlessly to mobile view & Pass \\
+        \hline
+        ST02 & Login System & Log in using valid vs invalid credentials & Invalid denies access, valid redirects to Dashboard & Pass \\
+        \hline
+        ST03 & Cross-Browser & Access portal via Chrome, Firefox, and Safari & UI renders consistently without breakage & Pass \\
+        \hline
+        ST04 & Data Integrity & Simultaneous concurrent booking attempts by two users & Transaction secures first request, rejects second & Pass \\
+        \hline
+    \end{tabular}
+    \caption{System Test Cases}
+\end{table}
+
+\section{User Acceptance Testing (UAT)}
+UAT is the final phase of testing executed by end-users or stakeholders to ensure the system can handle real-world tasks and scenarios.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|p{4cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test ID} & \textbf{Role} & \textbf{Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        UAT01 & Patient & Patient registers, logs in, and books an appointment & Patient considers the flow smooth and intuitive & Pass \\
+        \hline
+        UAT02 & Doctor & Doctor logs in and updates today's appointment statuses & Doctor successfully marks appointments complete & Pass \\
+        \hline
+        UAT03 & Admin & Admin generates a report of all registered doctors & Admin downloads or views a complete, accurate list & Pass \\
+        \hline
+    \end{tabular}
+    \caption{User Acceptance Test Cases}
+\end{table}
+
+\section{Performance and Security Testing}
+Basic security tests are executed to ensure platform reliability. Laravel's built-in CSRF protection was verified to block unauthorized cross-site requests. Additionally, SQL injection tests were conducted on form inputs, verifying that Laravel's Eloquent ORM correctly sanitizes and parameterizes all database queries.

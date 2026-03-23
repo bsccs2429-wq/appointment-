@@ -1,0 +1,278 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// Custom Styles
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-padding-top: 100px;
+    /* Adjust based on navbar height */
+    scroll-behavior: smooth;
+}
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.glass-nav.scrolled {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.icon-box {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.card {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+// Hero Section Enhancements
+.hero-section {
+    position: relative;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(var(--bs-primary-rgb), 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 2rem 2rem 2rem;
+    min-height: 420px;
+}
+
+// Decorative pulsing gradient ring behind the doctor photo
+.hero-blob-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 105%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 40%,
+            rgba(var(--bs-primary-rgb), 0.18) 0%,
+            rgba(var(--bs-info-rgb), 0.12) 50%,
+            transparent 75%);
+    z-index: 0;
+    animation: blobPulse 5s ease-in-out infinite;
+}
+
+@keyframes blobPulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.07);
+        opacity: 0.75;
+    }
+}
+
+.hero-main-img {
+    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+    box-shadow:
+        0 30px 80px rgba(var(--bs-primary-rgb), 0.18),
+        0 8px 24px rgba(0, 0, 0, 0.10);
+    width: 100%;
+    max-width: 420px;
+    height: 460px;
+    object-fit: cover;
+    object-position: top center;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    z-index: 2;
+    border: 5px solid rgba(255, 255, 255, 0.8);
+}
+
+.hero-main-img:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    box-shadow:
+        0 40px 100px rgba(var(--bs-primary-rgb), 0.22),
+        0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.floating-card {
+    position: absolute;
+    background: #fff;
+    padding: 0.75rem 1.1rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    z-index: 3;
+    animation: float 6s ease-in-out infinite;
+    min-width: 200px;
+}
+
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.icon-shape {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.card-top-right {
+    top: 8%;
+    right: 0%;
+    animation-delay: 0s;
+}
+
+.card-bottom-left {
+    bottom: 8%;
+    left: -5%;
+    animation-delay: 2.5s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.btn-primary {
+    padding-left: 1.5rem;
+}
+
+// Features Section Enhancements
+.feature-card {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(var(--bs-primary-rgb), 0.03) 0%, rgba(var(--bs-info-rgb), 0.03) 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(var(--bs-primary-rgb), 0.1) !important;
+    border-color: rgba(var(--bs-primary-rgb), 0.2);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2rem;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    transform: scale(1.1) rotate(-5deg);
+    color: white !important;
+}
+
+// Specific hover gradients for each card type (based on the bg-subtle class used in HTML)
+.feature-card:hover .bg-primary-subtle {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #4facfe 100%) !important;
+    box-shadow: 0 10px 20px rgba(var(--bs-primary-rgb), 0.3);
+}
+
+.feature-card:hover .bg-info-subtle {
+    background: linear-gradient(135deg, var(--bs-info) 0%, #43e97b 100%) !important;
+    box-shadow: 0 10px 20px rgba(var(--bs-info-rgb), 0.3);
+}
+
+.feature-card:hover .bg-success-subtle {
+    background: linear-gradient(135deg, var(--bs-success) 0%, #0ba360 100%) !important;
+    box-shadow: 0 10px 20px rgba(var(--bs-success-rgb), 0.3);
+}
+
+.feature-card:hover .bg-warning-subtle {
+    background: linear-gradient(135deg, var(--bs-warning) 0%, #f6d365 100%) !important;
+    box-shadow: 0 10px 20px rgba(var(--bs-warning-rgb), 0.3);
+}
+
+.feature-card:hover .bg-danger-subtle {
+    background: linear-gradient(135deg, var(--bs-danger) 0%, #ff6b6b 100%) !important;
+    box-shadow: 0 10px 20px rgba(var(--bs-danger-rgb), 0.3);
+}

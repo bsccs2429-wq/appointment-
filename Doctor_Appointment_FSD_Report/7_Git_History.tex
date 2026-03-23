@@ -1,0 +1,23 @@
+\chapter{GIT HISTORY}
+
+\section{Version Control Strategy}
+Version control for the Doctor Appointment System was managed heavily using Git. The use of version control was indispensable for maintaining the iterative progression of the project, allowing for safe experimentation, feature isolation via branching, and seamless rollback capabilities in the event of logical errors or broken builds. 
+
+By utilizing Git as a decentralized version control system, the project maintained a comprehensive, chronological ledger of all codebase modifications. This ensured that every newly implemented feature, ranging from backend database migrations to frontend user interface changes, was securely tracked. Furthermore, leveraging GitHub as a centralized remote repository provided an off-site backup, mitigating the risk of local data loss while offering visual representations of the project's commit history.
+
+The development lifecycle strictly adhered to a conventional commit strategy, where incremental commits were pushed to the main repository to outline exact, progressive milestones:
+\begin{itemize}
+    \item \textbf{Initial Setup (\texttt{init}):} Bootstrapping the Laravel application, defining the initial \texttt{.env} configuration parameters, testing the MySQL database connectivity, and establishing the fundamental directory structure.
+    \item \textbf{Backend Architecture (\texttt{feat}):} Building the robust relational database migrations, defining detailed Eloquent ORM models (such as Doctors, Patients, and Appointments), and establishing complex relationship architectures (such as 1-to-Many and Many-to-Many table linkages).
+    \item \textbf{Frontend Interfaces (\texttt{ui}):} Crafting the visual HTML Blade templates, structuring the layout by integrating the Bootstrap 5 CSS framework, and designing the highly responsive, role-based dashboards for administrators, doctors, and patients.
+    \item \textbf{Core Logic (\texttt{feat}):} Implementing the complex scheduling algorithms within the Controllers, establishing dynamic route definitions in \texttt{web.php}, and building the booking functionalities to ensure seamless data submissions and appointment reservations.
+    \item \textbf{Bug Fixes (\texttt{fix}):} Resolving data validation issues, patching security constraints involving unauthorized route access, and correcting CSS styling inconsistencies discovered throughout the rigorous testing phase.
+\end{itemize}
+
+The following screenshot captures the chronological state of the repository, demonstrating the authentic commit history and development timeline of the Doctor Appointment System repository uploaded to Git.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{git_1.png}
+    \caption{Git Repository Upload Screenshot}
+\end{figure}

@@ -1,0 +1,39 @@
+\chapter{DEPLOYMENT}
+The system is built to be deployed on any standard web hosting service that supports PHP 8.x and MySQL. Deployment entails pushing the repository code to the production server and executing environmental configurations.
+
+\section{Deployment Steps}
+To deploy the application securely to a production environment:
+\begin{enumerate}
+    \item Clone the Git repository or upload the codebase to the production server (e.g., a VPS running Ubuntu Server or a cPanel shared hosting platform).
+    \item Run \texttt{composer install --no-dev --optimize-autoloader} via SSH to install all necessary PHP dependencies documented in the \texttt{composer.json} file.
+    \item Duplicate the \texttt{.env.example} file to \texttt{.env} and configure it with the production database credentials, strict \texttt{APP\_ENV=production}, and SMTP email settings.
+    \item Execute \texttt{php artisan key:generate} to establish the application's secure cryptographic encryption key.
+    \item Run \texttt{php artisan migrate --force} to build the database schema efficiently without prompts.
+    \item Execute \texttt{php artisan storage:link} to ensure user-uploaded assets (like profile pictures) are accessible to the public.
+    \item Finally, configure the web server (Apache or Nginx) to seamlessly serve the application strictly pointing the Document Root to the \texttt{public} folder. This routing prevents unauthorized public reading of environmental configuration files.
+\end{enumerate}
+
+\section{Project Directory Structure}
+The deployed file structure of the Laravel application on the production server relies on a strict MVC architectural hierarchy. This separation of concerns ensures that business logic remains independent of the graphical user interfaces and database schemas. 
+
+Below is an authentic terminal snapshot visualizing the structural layout of the core project files and folders that dictate the system's runtime operations:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{project_structure.png}
+    \caption{Project Directory Layout Visualization}
+\end{figure}
+
+\subsection*{Directory Architecture Explanation}
+The Doctor Appointment System leverages Laravel's elegant, separated directory structure to maximize security and code maintainability:
+\begin{itemize}
+    \item \textbf{app/:} This is the core directory of the application. It contains the \texttt{Http/Controllers/} folder where the business logic for routing users, rendering dashboards, and processing appointments resides. The \texttt{Models/} folder contains the Eloquent ORM mappings (e.g., \texttt{User}, \texttt{Appointment}, \texttt{Department}).
+    \item \textbf{bootstrap/ \& config/:} The \texttt{bootstrap/} folder manages framework start-up logic and cache optimization, while the \texttt{config/} directory contains all global configuration files, including database connections and SMTP mail settings for appointment notifications.
+    \item \textbf{database/:} Houses the \texttt{migrations/} (which dictate the exact SQL schemas for Doctors, Patients, and Schedules) and \texttt{seeders/} (scripts used to automatically insert default admin users and testing data).
+    \item \textbf{public/:} The most secure entry point of the application. It acts as the web Document Root and strictly contains publicly accessible files like compiled CSS, JavaScript, and user-uploaded profile/department images (via symbolic links).
+    \item \textbf{resources/:} Contains the raw, uncompiled design assets. Most importantly, it holds the \texttt{views/} directory where the HTML Blade templates for the Admin, Doctor, and Patient graphical dashboards are securely stored.
+    \item \textbf{routes/:} Contains all backend routing declarations. \texttt{web.php} strictly maps the browser URLs (such as \texttt{/patient/dashboard}) to their respective controller functions.
+    \item \textbf{storage/:} This directory is used heavily by the framework for file storage, processing compiled Blade templates, and recording system error logs. It must be strictly shielded from public access on production servers.
+    \item \textbf{tests/:} Contains automated PHPUnit testing layout scripts used during the testing phase to ensure the booking algorithms and routing logic remain mathematically flawless.
+    \item \textbf{.env \& composer.json:} The \texttt{.env} file securely stores critically-sensitive environmental variables like application keys and database passwords. The \texttt{composer.json} file handles all PHP package dependency tracking, ensuring identical server execution across environments.
+\end{itemize}

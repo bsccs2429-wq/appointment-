@@ -1,0 +1,349 @@
+\chapter{SYSTEM DESIGN}
+
+\section{Project Design}
+The design of the Doctor Appointment System is structured around modular accessibility and ease of use. At its core, the design incorporates a responsive frontend for all user types, paired with a resilient database architecture. The UI emphasizes clarity, guiding patients quickly to available doctors and highlighting schedules clearly. The backend leverages Laravel migrations and relationships (1-to-Many, Many-to-Many) for reliable data retrieval.
+
+\subsection{Project Directory Structure}
+The application follows the standard Laravel MVC architectural pattern, organized into logical directories for maintainability and scalability. Below is a representation of the core project structure:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{project_structure.png}
+    \caption{Project Directory Layout Visualization}
+\end{figure}
+
+\subsubsection*{Directory Architecture Explanation}
+The Doctor Appointment System leverages Laravel's elegant, separated directory structure to maximize security and code maintainability:
+\begin{itemize}
+    \item \textbf{app/:} This is the core directory of the application. It contains the \texttt{Http/Controllers/} folder where the business logic for routing users, rendering dashboards, and processing appointments resides. The \texttt{Models/} folder contains the Eloquent ORM mappings (e.g., \texttt{User}, \texttt{Appointment}, \texttt{Department}).
+    \item \textbf{bootstrap/ \& config/:} The \texttt{bootstrap/} folder manages framework start-up logic and cache optimization, while the \texttt{config/} directory contains all global configuration files, including database connections and SMTP mail settings for appointment notifications.
+    \item \textbf{database/:} Houses the \texttt{migrations/} (which dictate the exact SQL schemas for Doctors, Patients, and Schedules) and \texttt{seeders/} (scripts used to automatically insert default admin users and testing data).
+    \item \textbf{public/:} The most secure entry point of the application. It acts as the web Document Root and strictly contains publicly accessible files like compiled CSS, JavaScript, and user-uploaded profile/department images (via symbolic links).
+    \item \textbf{resources/:} Contains the raw, uncompiled design assets. Most importantly, it holds the \texttt{views/} directory where the HTML Blade templates for the Admin, Doctor, and Patient graphical dashboards are securely stored.
+    \item \textbf{routes/:} Contains all backend routing declarations. \texttt{web.php} strictly maps the browser URLs (such as \texttt{/patient/dashboard}) to their respective controller functions.
+    \item \textbf{storage/:} This directory is used heavily by the framework for file storage, processing compiled Blade templates, and recording system error logs. It must be strictly shielded from public access on production servers.
+    \item \textbf{tests/:} Contains automated PHPUnit testing layout scripts used during the testing phase to ensure the booking algorithms and routing logic remain mathematically flawless.
+    \item \textbf{.env \& composer.json:} The \texttt{.env} file securely stores critically-sensitive environmental variables like application keys and database passwords. The \texttt{composer.json} file handles all PHP package dependency tracking, ensuring identical server execution across environments.
+\end{itemize}
+
+\subsection{UI Design}
+The system provides dynamically tailored, role-based graphical interfaces developed utilizing Laravel's native Blade templating engine paired with the Bootstrap 5 CSS framework. This combination ensures that the web application is fully responsive, meaning the layout fluidly adapts to various screen dimensions—from desktop monitors to mobile device screens—without loss of functionality or aesthetic appeal.
+
+A core philosophical approach in designing the graphical user interface (GUI) was "Ease of Access." The navigation mechanisms are minimalist yet highly functional. For instance, the landing page acts as a public entry point that immediately draws attention to available medical departments and registered doctors. By enforcing consistency in typography, color palettes (utilizing medical-standard blues and clean whites for trust and readability), and intuitive icon usage, the system reduces the cognitive load for all users.
+
+To achieve this, the UI logic is rigorously segmented into three distinct dashboard profiles:
+
+\begin{itemize}
+    \item \textbf{Patient Dashboard Strategy:} Focuses heavily on clarity and actionable items. Patients are greeted with their upcoming appointments immediately upon login. The interface abstracts away the complex scheduling database logic, presenting the patient with simple date/time pickers and clean dropdown selections to seamlessly reserve their clinic visits.
+    \item \textbf{Doctor Dashboard Strategy:} Emphasizes operational efficiency and rapid data consumption. The interface highlights daily schedule capacity, pending appointment queues, and detailed patient remarks. This layout allows medical professionals to execute immediate administrative duties (such as Confirming or Declining appointments) utilizing single-click interactive actions.
+    \item \textbf{Admin Desktop Strategy:} Built strictly for high-level data oversight. It utilizes analytical data cards and metric summaries to instantly display real-time totals of active doctors, registered patients, and hospital departments. Dedicated navigation panels allow administrators to deeply traverse, monitor, and manage the entire hospital ecosystem without friction.
+\end{itemize}
+
+Below are the visual representations demonstrating these successfully engineered interfaces operating in the live application context:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{screenshot_home.png}
+    \caption{Project Home Interface: Informational landing page guiding patients to services.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{login_screen.png}
+    \caption{User Login Interface: Secure portal enforcing multi-level authentication.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{patient_dashboard.png}
+    \caption{Patient Dashboard Interface: Centralized view for patients to track upcoming visits.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{admin_dashboard.png}
+    \caption{Admin Dashboard Interface: Oversight portal for managing all hospital records.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{doctor_dashboard.png}
+    \caption{Doctor Dashboard Interface: Professional panel strictly for schedule and patient management.}
+\end{figure}
+
+\section{Database Design and Schema}
+The system utilizes a fully normalized relational database managed by MySQL. To prevent data anomalies and ensure referential integrity, cascading foreign keys were utilized. Below are the explicitly defined database schemas that power the appointment interactions.
+
+\subsection{Users Table}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|l|p{6cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description / Constraints} \\
+        \hline
+        id & BigInt & Primary Key, Auto-increment \\
+        \hline
+        name & Varchar(255) & Full name of the user. Cannot be null. \\
+        \hline
+        email & Varchar(255) & Unique email address of the user. \\
+        \hline
+        email\_verified\_at & Timestamp & Timestamp of email verification (Nullable). \\
+        \hline
+        password & Varchar(255) & Hashed password via Bcrypt for authentication. \\
+        \hline
+        role & Varchar(255) & Defines user role: `admin`, `doctor`, or `patient`. Default: `patient`. \\
+        \hline
+        created\_at, updated\_at & Timestamp & Eloquent default timestamp tracking. \\
+        \hline
+    \end{tabular}
+    \caption{Users Table Schema}
+\end{table}
+
+\subsection{Departments Table}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|l|p{6cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description / Constraints} \\
+        \hline
+        id & BigInt & Primary Key, Auto-increment \\
+        \hline
+        name & Varchar(255) & Name of the medical division (e.g., Cardiology). \\
+        \hline
+        description & Text & Detailed description of the department's specialties. \\
+        \hline
+        image & Varchar(255) & Local storage path to the department's icon. \\
+        \hline
+    \end{tabular}
+    \caption{Departments Table Schema}
+\end{table}
+
+\subsection{Doctors Table}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|l|p{6cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description / Constraints} \\
+        \hline
+        id & BigInt & Primary Key, Auto-increment \\
+        \hline
+        user\_id & BigInt & Foreign Key mapping to `users.id`. \\
+        \hline
+        department\_id & BigInt & Foreign Key mapping to `departments.id`. \\
+        \hline
+        specialization & Varchar(255) & Specific expertise or title (e.g., Chief Surgeon). \\
+        \hline
+        experience\_years & Integer & Number of operational years. \\
+        \hline
+    \end{tabular}
+    \caption{Doctors Table Schema}
+\end{table}
+
+\subsection{Appointments Table}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|l|p{6cm}|}
+        \hline
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Description / Constraints} \\
+        \hline
+        id & BigInt & Primary Key, Auto-increment \\
+        \hline
+        user\_id & BigInt & Patient reference mapping to `users.id`. \\
+        \hline
+        doctor\_id & BigInt & Practitioner reference mapping to `doctors.id`. \\
+        \hline
+        date & Date & Approved date of consultation. \\
+        \hline
+        time & Time & Allocated time slot interval. \\
+        \hline
+        status & Varchar(255) & Current disposition: `pending`, `confirmed`, `completed` or `canceled`. \\
+        \hline
+        notes & Text & Additional pre-consultation remarks. \\
+        \hline
+    \end{tabular}
+    \caption{Appointments Table Schema}
+\end{table}
+
+\section{System Diagrams}
+To thoroughly interpret the project structure at a high level, the following visual UML representations define the programmatic hierarchy and routing logic.
+
+\subsection{System Architecture Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{architecture.png}
+    \caption{MVC and Infrastructure Architecture Diagram}
+\end{figure}
+
+\subsubsection*{Architecture Data Flow Explanation}
+The system architecture of the Doctor Appointment platform is built definitively upon the robust Model-View-Controller (MVC) lifecycle inherent to the Laravel framework. The diagram above illustrates the exact chronological flow of data during a user interaction:
+\begin{enumerate}
+    \item \textbf{Browser UI (Client Layer):} The interaction begins when a patient or doctor interacts with the graphical frontend interface. When a user submits an appointment or requests a dashboard, an HTTP Request (GET/POST) is securely dispatched to the server.
+    \item \textbf{Laravel Controllers (Logic Layer):} The application's backend routing engine intercepts the HTTP request and directs it to the appropriate Controller (e.g., \texttt{PatientController}). The Controller acts as the central brain—it validates incoming user inputs, enforces role-based security middleware (ensuring a patient cannot access admin APIs), and triggers subsequent data operations.
+    \item \textbf{Eloquent Models (Data Layer):} If the Controller requires database interaction (e.g., fetching available doctors or saving a booking), it deliberately avoids raw SQL. Instead, it calls upon Eloquent Models (such as the \texttt{Appointment} or \texttt{User} classes). These models provide a highly secure, object-oriented mapping directly to the database tables.
+    \item \textbf{MySQL Database (Storage Layer):} The final destination for persistent storage. It executes the mapped queries to retrieve, update, or permanently record the relational data, gracefully passing the target datasets back up the chain to the Controller.
+    \item \textbf{Blade Views (Presentation Layer):} Finally, once the Controller has gathered all necessary backend variables, it injects that data directly into a Blade View template. The Laravel server explicitly compiles this Blade file into standard HTML, CSS, and JavaScript, dispatching the fully-constructed web dashboard back to the user's Browser UI to definitively complete the HTTP lifecycle.
+\end{enumerate}
+
+\subsection{Use Case Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{use_case.png}
+    \caption{Use Case Diagram}
+\end{figure}
+
+\subsubsection*{Use Case Diagram Explanation – Doctor Appointment System}
+
+\paragraph{1. Overview}
+The Use Case Diagram represents the functional requirements of the Doctor Appointment System. It shows how different users (actors) interact with the system and what operations they can perform.
+
+The system has three main actors:
+\begin{itemize}
+    \item Patient
+    \item Doctor
+    \item System Administrator
+\end{itemize}
+Each actor interacts with specific functionalities (use cases) inside the system.
+
+\paragraph{2. Actors Description}
+
+\textbf{2.1 Patient}
+\\
+The Patient is the primary user of the system who books and manages appointments.
+
+\textbf{2.2 Doctor}
+\\
+The Doctor manages their schedule and updates appointment-related information.
+
+\textbf{2.3 System Administrator}
+\\
+The System Administrator oversees the system, manages users, and generates reports.
+
+\paragraph{3. Use Cases Explanation}
+
+\textbf{3.1 Register \& Login}
+\\
+\textbf{Actor:} Patient
+\\
+Allows new users to create an account and existing users to log in securely. Ensures authentication before accessing system features.
+
+\textbf{3.2 Book Appointment}
+\\
+\textbf{Actor:} Patient
+\\
+Enables patients to schedule appointments with doctors. Patients can select:
+\begin{itemize}
+    \item Doctor
+    \item Date and time
+    \item Department (if applicable)
+\end{itemize}
+
+\textbf{3.3 Track Appointment Status}
+\\
+\textbf{Actor:} Patient
+\\
+Allows patients to monitor the status of their appointments. Status may include:
+\begin{itemize}
+    \item Pending
+    \item Confirmed
+    \item Cancelled
+    \item Completed
+\end{itemize}
+
+\textbf{3.4 Receive Notifications}
+\\
+\textbf{Actor:} Patient
+\\
+Patients receive alerts such as:
+\begin{itemize}
+    \item Appointment confirmation
+    \item Reminders
+    \item Status updates
+\end{itemize}
+Notifications can be via email, SMS, or in-app messages.
+
+\textbf{3.5 Manage Schedule}
+\\
+\textbf{Actor:} Doctor
+\\
+Doctors can manage their availability by:
+\begin{itemize}
+    \item Adding available time slots
+    \item Blocking unavailable times
+    \item Adjusting working hours
+\end{itemize}
+
+\textbf{3.6 Update Appointment Status}
+\\
+\textbf{Actor:} Doctor
+\\
+Doctors can update appointment statuses such as:
+\begin{itemize}
+    \item Confirming appointments
+    \item Marking them as completed
+    \item Cancelling if necessary
+\end{itemize}
+
+\textbf{3.7 Moderate Users \& Departments}
+\\
+\textbf{Actor:} System Administrator
+\\
+Admin manages:
+\begin{itemize}
+    \item User accounts (patients \& doctors)
+    \item Departments (e.g., Cardiology, Neurology)
+\end{itemize}
+Responsibilities include adding/removing users and assigning doctors to departments.
+
+\textbf{3.8 Generate Reports}
+\\
+\textbf{Actor:} System Administrator
+\\
+Admin can generate reports for:
+\begin{itemize}
+    \item Appointment statistics
+    \item Doctor performance
+    \item Patient activity
+\end{itemize}
+Useful for decision-making and system monitoring.
+
+\paragraph{4. Relationships in the Diagram}
+Each actor is connected to the use cases they interact with. The system boundary (Doctor Appointment System) encloses all functionalities. There are no include/extend relationships shown, indicating straightforward interactions.
+
+\paragraph{5. System Functionality Summary}
+The system provides:
+\begin{itemize}
+    \item \textbf{Patient services:} registration, booking, tracking, notifications
+    \item \textbf{Doctor services:} schedule management, status updates
+    \item \textbf{Admin services:} system control, user management, reporting
+\end{itemize}
+
+\paragraph{6. Importance of This Diagram}
+This use case diagram helps:
+\begin{itemize}
+    \item Understand system functionality at a high level
+    \item Identify user roles and responsibilities
+    \item Serve as a foundation for system design and development
+\end{itemize}
+
+\paragraph{7. Conclusion}
+The Doctor Appointment System Use Case Diagram clearly illustrates how patients, doctors, and administrators interact with the system. It ensures efficient appointment management, improves communication, and enhances overall healthcare service delivery.
+
+
+
+\subsection{Entity-Relationship (ER) Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{er_diagram.png}
+    \caption{Relational Database Structure and Links}
+\end{figure}
+
+\subsection{Sequence Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{sequence.png}
+    \caption{Appointment Booking Workflow Sequence}
+\end{figure}
